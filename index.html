@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>ARCHIVE-05 // EYES ONLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0&amp;display=block" rel="stylesheet">
+  <link href="css/archive.css" rel="stylesheet">
+  <script src="js/env.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+  <section id="view-auth" class="screen is-active" aria-label="Terminal de acesso">
+    <div class="auth-shell anodized-bg">
+      <header class="strip-top">
+        <div class="strip-group">
+          <span class="t-label-sm mute">+</span>
+          <span class="t-label-sm up wide">ARCHIVE-05 // EYES ONLY</span>
+        </div>
+        <div class="strip-group">
+          <span class="t-label-sm up amber">CLEARANCE 05</span>
+          <span class="t-label-sm mute">+</span>
+        </div>
+      </header>
+
+      <main id="auth-stage" class="stage">
+        <canvas id="telemetry-canvas" aria-hidden="true"></canvas>
+        <canvas id="globe-canvas" aria-hidden="true"></canvas>
+
+        <div id="ptr-badge">
+          <span class="dot dot-sm"></span>
+          <span id="ptr-coords" class="t-label-sm mute">PTR // X:164 Y:288</span>
+        </div>
+
+        <div class="stage-col left">
+          <div class="row"><span class="t-label-sm">UNIT.01</span><span class="t-label-sm">+</span></div>
+          <div class="stack">
+            <span class="t-label-sm up">PROTOCOL: OFFLINE-VAULT</span>
+            <span class="t-label-sm up">CIPHER: AES-256-GCM</span>
+          </div>
+        </div>
+
+        <div class="stage-center">
+          <section id="login-console" class="console" aria-labelledby="auth-title">
+            <div class="console-plaque">
+              <div class="left">
+                <span class="dot amber-bg"></span>
+                <span class="t-label-sm up">ARCHIVE-05 · CLEARANCE LEVEL 05</span>
+              </div>
+              <span class="material-symbols-outlined ic-16 mute" aria-hidden="true">lock</span>
+            </div>
+            <div class="console-body">
+              <header class="console-head">
+                <h1 id="auth-title" class="t-headline-md up">Terminal de Acesso Único</h1>
+                <p class="t-body-sm mute">Identificação obrigatória para descriptografia do quadro de contatos.</p>
+              </header>
+              <form id="login-form" class="form-col" novalidate>
+                <label class="lbl-col">
+                  <span class="t-label-sm mute up wide">01 // E-MAIL DO OPERADOR</span>
+                  <input id="operator-id" class="recessed-input" type="email" placeholder="operador@archive05.internal" inputmode="email" autocomplete="username" required>
+                </label>
+                <label class="lbl-col">
+                  <span class="t-label-sm mute up wide">02 // CHAVE CRIPTOGRÁFICA</span>
+                  <span class="input-wrap">
+                    <input id="operator-key" class="recessed-input" type="password" placeholder="Chave de acesso" autocomplete="current-password" required>
+                    <button type="button" id="toggle-key" aria-label="Mostrar chave"><span class="material-symbols-outlined">visibility</span></button>
+                  </span>
+                </label>
+                <div>
+                  <button id="unlock-btn" class="btn-primary" type="submit">
+                    <span class="material-symbols-outlined" aria-hidden="true">key</span>
+                    <span id="unlock-label" class="t-label-lg">AUTENTICAR ACESSO</span>
+                  </button>
+                </div>
+                <div id="auth-status" class="auth-msg" role="status">
+                  <span id="auth-status-icon" class="material-symbols-outlined ic-16" aria-hidden="true">verified</span>
+                  <span id="auth-status-text" class="t-label-sm"></span>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <div class="stage-col right">
+          <div class="row"><span class="t-label-sm">+</span><span class="t-label-sm">SEC.05</span></div>
+          <div class="stack end">
+            <span id="mode-label" class="t-label-sm">MEM: ISOLATED</span>
+            <span class="t-label-sm">BUILD 2026.12</span>
+          </div>
+        </div>
+      </main>
+
+      <footer class="strip-bottom">
+        <div class="strip-group">
+          <span class="t-label-sm">+</span>
+          <span id="footer-coords" class="t-label-sm">X: 164.00 // Y: 288.00</span>
+        </div>
+        <div class="strip-group">
+          <span id="footer-date" class="t-label-sm">SESSÃO ÚNICA</span>
+          <span class="t-label-sm">+</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <section id="view-app" class="screen" aria-label="Quadro ARCHIVE-05">
+    <div class="app-shell anodized-bg">
+
+      <header class="topbar">
+        <div class="tabs">
+          <div role="tablist" aria-label="Navegação do sistema" class="tablist">
+            <button role="tab" id="tab-radar" class="tab t-label-md" aria-selected="true" aria-controls="pane-radar">01 · REDE &amp; RADAR</button>
+            <button role="tab" id="tab-add" class="tab t-label-md" aria-selected="false" aria-controls="pane-add" tabindex="-1">02 · ADICIONAR PESSOA</button>
+          </div>
+        </div>
+
+        <div class="search-cell">
+          <label>
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            <input id="radar-search" type="search" placeholder="Buscar por nome, setor, ocasião, campo extra ou adendo..." autocomplete="off" spellcheck="false">
+            <kbd id="kbd-hint">⌘K</kbd>
+          </label>
+        </div>
+
+        <div class="controls">
+          <button id="toggle-circles-btn" type="button" role="switch" aria-checked="true" class="ctl sw t-label-sm">
+            <span id="circles-dot" class="dot"></span>
+            <span id="circles-label">CÍRCULOS [ON]</span>
+          </button>
+          <button id="new-circle-btn" type="button" class="ctl t-label-sm">
+            <span class="material-symbols-outlined mute" aria-hidden="true">add</span>
+            <span>NOVO CÍRCULO</span>
+          </button>
+          <button id="lock-btn" type="button" class="ctl mute danger t-label-sm">
+            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+            <span>TRANCAR</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section id="pane-radar" class="pane is-active" role="tabpanel" aria-labelledby="tab-radar">
+          <div class="radar-layout">
+            <section class="map" id="map" aria-label="Quadro Tático ARCHIVE-05">
+              <div id="map-viewport" class="map-viewport anodized-bg">
+                <div id="map-world" class="map-world">
+                  <div id="layer-circles" class="layer"></div>
+                  <svg id="layer-links" class="layer-svg" width="1" height="1" aria-hidden="true"></svg>
+                  <div id="layer-labels" class="layer"></div>
+                  <div id="layer-nodes" class="layer"></div>
+                </div>
+              </div>
+
+              <div class="ruler-h ruler-top" aria-hidden="true"></div>
+              <div class="ruler-v ruler-left" aria-hidden="true"></div>
+              <span class="reg tl" aria-hidden="true">+</span>
+              <span class="reg tr" aria-hidden="true">+</span>
+              <span class="reg bl" aria-hidden="true">+</span>
+              <span class="reg br" aria-hidden="true">+</span>
+
+              <div id="hud-wrap" class="hud-wrap">
+                <div id="hud-ghost" class="hud-ghost" aria-hidden="true">05.0s</div>
+                <aside id="hud" class="hud hud-chamfer" aria-label="Instrumentos Táticos">
+                  <div class="hud-head">
+                    <button id="hud-pin" type="button" class="hud-pin" aria-pressed="false" title="Fixar painel">FIXAR</button>
+                  </div>
+                  <div class="hud-slot">
+                    <button type="button" class="hud-key" data-tool="camo" aria-label="Modo Camuflagem">
+                      <span class="led"></span><span class="material-symbols-outlined" aria-hidden="true">visibility_off</span><span class="kc">[01]</span>
+                    </button>
+                    <div class="hud-tip t-label-sm">CAMUFLAGEM</div>
+                  </div>
+                  <div class="hud-slot">
+                    <button type="button" class="hud-key amber-key" data-tool="birthdays" aria-label="Radar Aniversários" aria-pressed="false">
+                      <span class="led"></span><span class="material-symbols-outlined" aria-hidden="true">cake</span><span class="kc">[02]</span>
+                    </button>
+                    <div class="hud-tip t-label-sm">RADAR ANIVERSÁRIOS</div>
+                  </div>
+                  <div class="hud-slot">
+                    <button type="button" class="hud-key" data-tool="tree" aria-label="Alinhar Árvore">
+                      <span class="led"></span><span class="material-symbols-outlined" aria-hidden="true">account_tree</span><span class="kc">[03]</span>
+                    </button>
+                    <div class="hud-tip t-label-sm">ALINHAR ÁRVORE</div>
+                  </div>
+                  <div class="hud-slot">
+                    <button type="button" class="hud-key" data-tool="isolate" aria-label="Isolar Teia" aria-pressed="false">
+                      <span class="led"></span><span class="material-symbols-outlined" aria-hidden="true">filter_center_focus</span><span class="kc">[04]</span>
+                    </button>
+                    <div class="hud-tip t-label-sm">ISOLAR TEIA</div>
+                  </div>
+                  <div class="hud-slot">
+                    <button type="button" class="hud-key" data-tool="slot" aria-label="Slot Livre">
+                      <span class="led"></span><span id="slot-icon" class="material-symbols-outlined" aria-hidden="true">add</span><span class="kc">[05]</span>
+                    </button>
+                    <div id="slot-tip" class="hud-tip t-label-sm">SLOT LIVRE</div>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="telemetry">
+                <span id="tm-index" class="t-label-sm">INDEX: 00 PASTAS</span>
+                <span id="tm-sectors" class="t-label-sm">SETORES: 00</span>
+                <span id="tm-zoom" class="t-label-sm">ZOOM 100%</span>
+                <span id="tm-hits" class="t-label-sm amber" hidden></span>
+              </div>
+            </section>
+
+            <aside id="inspector" class="inspector is-closed" aria-label="Inspetor Modular de Dossiê">
+              <div class="inspector-inner">
+                <header class="insp-head">
+                  <span id="dossier-code" class="t-label-md up wide">DOSSIÊ</span>
+                  <div class="acts">
+                    <button id="insp-cancel" type="button" class="btn t-label-sm" hidden>Cancelar</button>
+                    <button id="insp-edit" type="button" class="btn t-label-sm">Editar</button>
+                    <button id="insp-close" type="button" class="btn-icon" aria-label="Fechar inspetor"><span class="material-symbols-outlined ic-16">close</span></button>
+                  </div>
+                </header>
+                <div id="insp-body" class="insp-body"></div>
+                <div class="insp-foot">
+                  <button id="add-info-box-btn" type="button" class="btn-dashed t-label-sm">
+                    <span class="material-symbols-outlined ic-16" aria-hidden="true">add</span>
+                    <span>ADICIONAR CAIXA DE INFORMAÇÃO</span>
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="pane-add" class="pane" role="tabpanel" aria-labelledby="tab-add">
+          <div class="reg-grid">
+            <section class="reg-left" aria-label="Visor Óptico e Simulador Físico">
+              <div class="reg-head">
+                <h1 class="t-label-md up wide">VISOR ÓPTICO 3X4</h1>
+                <span class="pill-badge t-label-sm up amber">PROPORÇÃO 3:4</span>
+              </div>
+              <div class="viewfinder-wrap">
+                <div class="viewfinder">
+                  <div id="vf-empty" class="vf-empty">
+                    <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                    <span class="t-label-sm up">SEM RETRATO</span>
+                  </div>
+                  <img id="vf-img" alt="Enquadramento 3x4" hidden>
+                  <div class="thirds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <span class="reticle tl"></span><span class="reticle tr"></span><span class="reticle bl"></span><span class="reticle br"></span>
+                </div>
+                <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <button id="photo-btn" type="button" class="btn hi hl upload-btn t-label-sm">
+                  <span class="material-symbols-outlined ic-15" aria-hidden="true">photo_camera</span>
+                  <span>CARREGAR RETRATO 3X4</span>
+                </button>
+              </div>
+              <div class="sim-bench">
+                <div class="hd">
+                  <span class="t-label-sm mute up">SIMULADOR FÍSICO NO MAPA</span>
+                  <span id="sim-code" class="t-label-sm mute">ARQ-01</span>
+                </div>
+                <div class="sim-stack">
+                  <div class="photo-frame">
+                    <img id="sim-img" alt="Preview 3x4" hidden>
+                    <div id="sim-ph" class="photo-ph"><span class="material-symbols-outlined" aria-hidden="true">person</span></div>
+                  </div>
+                  <div class="sim-folder">
+                    <div class="finder-folder-back tab"></div>
+                    <div class="finder-folder-back back"></div>
+                    <div class="paper"></div>
+                    <div class="finder-folder-open-front front"><span id="sim-code-front" class="fn-code">ARQ-01</span></div>
+                  </div>
+                  <div class="sim-pill t-body-sm"><span id="preview-pill-text">Novo Contato</span></div>
+                </div>
+              </div>
+            </section>
+
+            <form id="register-form" class="reg-right" novalidate>
+              <div class="rows">
+                <div class="hd">
+                  <span id="form-title" class="t-label-md up wide">FICHA DE CATALOGAÇÃO // #ARQ-01</span>
+                  <span class="t-label-sm mute">+</span>
+                </div>
+
+                <div class="reg-row">
+                  <label class="cell c7">
+                    <span class="t-label-sm mute up">01 / NOME COMPLETO</span>
+                    <input id="input-fullname" class="field" type="text" autocomplete="off" maxlength="80" placeholder="Nome e sobrenome">
+                  </label>
+                  <div class="cell c5">
+                    <span class="t-label-sm mute up">02 / DATA DE NASCIMENTO</span>
+                    <div class="row-flex">
+                      <input id="input-dob" class="field mono" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" aria-label="Data de nascimento" autocomplete="off">
+                      <span id="age-chip" class="age-chip t-label-sm amber">--</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reg-row">
+                  <label class="cell c5">
+                    <span class="t-label-sm mute up">03 / SETOR CIRCULAR</span>
+                    <select id="input-sector" class="field mono sm"></select>
+                  </label>
+                  <div class="cell c7">
+                    <span class="t-label-sm mute up">04 / VÍNCULO &amp; CONEXÃO</span>
+                    <div id="conn-list" class="form-col"></div>
+                    <button id="add-conn-btn" type="button" class="btn-dashed t-label-sm">
+                      <span class="material-symbols-outlined ic-15" aria-hidden="true">add</span><span>ADICIONAR VÍNCULO</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="reg-row">
+                  <div class="cell c5">
+                    <span class="t-label-sm mute up">05 / HISTÓRICO DE OCASIÕES</span>
+                    <div class="occ-add">
+                      <input id="occ-title" class="field sm" type="text" placeholder="Ocasião" aria-label="Título da ocasião" maxlength="80">
+                      <input id="occ-date" class="field sm mono" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" aria-label="Data da ocasião" maxlength="10">
+                      <button id="occ-add-btn" type="button" class="btn-icon" aria-label="Adicionar ocasião"><span class="material-symbols-outlined ic-16">add</span></button>
+                    </div>
+                    <div id="occ-list" class="form-col"></div>
+                  </div>
+                  <label class="cell c7">
+                    <span class="t-label-sm mute up">06 / ADENDOS CONFIDENCIAIS</span>
+                    <textarea id="input-notes" class="field t-body-sm" rows="4" maxlength="2000"></textarea>
+                  </label>
+                </div>
+
+                <div class="builder">
+                  <div class="sec-head">
+                    <span class="t-label-sm up wide">07+ / BLOCOS PERSONALIZADOS</span>
+                    <span class="t-label-sm mute up">CAMPOS MODULARES</span>
+                  </div>
+                  <div id="custom-builder-list" class="form-col tight"></div>
+                  <button id="add-custom-box-btn" type="button" class="btn-dashed t-label-sm">
+                    <span class="material-symbols-outlined ic-15" aria-hidden="true">add</span><span>ADICIONAR NOVA CAIXA</span>
+                  </button>
+                </div>
+              </div>
+
+              <footer class="reg-foot">
+                <span id="form-error" class="t-label-sm form-error" role="alert"></span>
+                <span class="grow"></span>
+                <button type="reset" class="btn t-label-md"><span>LIMPAR FICHA</span></button>
+                <button id="submit-btn" type="submit" class="btn-primary t-label-lg">
+                  <span class="material-symbols-outlined ic-17" aria-hidden="true">save</span>
+                  <span id="submit-label">ARQUIVAR NO MAPA</span>
+                </button>
+              </footer>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="statusbar">
+        <div class="grp">
+          <span class="t-label-sm">+</span>
+          <span id="status-msg" class="t-label-sm" role="status">SISTEMA PRONTO</span>
+        </div>
+        <div class="grp">
+          <span id="status-mode" class="t-label-sm">MODO LOCAL</span>
+          <span class="t-label-sm">+</span>
+        </div>
+      </footer>
+    </div>
+
+    <div id="camo" class="camo" hidden aria-hidden="true">
+      <div class="camo-bar"><b>Documento</b><span>Arquivo</span><span>Editar</span><span>Exibir</span><span>Inserir</span></div>
+      <div class="camo-page"><div class="camo-sheet"><h2>Anotações gerais</h2><p>Nenhum conteúdo recente.</p></div></div>
+    </div>
+  </section>
+
+  <div id="modal-root"></div>
+</body>
+</html>
